@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '../data/nav.jsx';
+import bullLogo from '../bulll.png';
 
 export default function Header() {
   const { pathname } = useLocation();
@@ -7,6 +8,7 @@ export default function Header() {
   return (
     <header className="landing-header">
       <Link to="/" className="logo">
+        <img src={bullLogo} alt="" className="logo__img" draggable={false} />
         KINSBULL
       </Link>
 

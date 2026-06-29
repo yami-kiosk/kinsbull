@@ -58,14 +58,23 @@ body::before {
 .glow-orb--purple { width: 350px; height: 350px; background: var(--neon-purple); bottom: 10%; right: -80px; }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 700;
   font-size: 1.1rem;
   letter-spacing: 0.08em;
-  background: var(--gradient-hero);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--text-primary);
   text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo__img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 .btn {
