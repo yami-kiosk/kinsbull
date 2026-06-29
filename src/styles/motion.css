@@ -1,0 +1,409 @@
+/* ── Motion tokens ── */
+:root {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.18s;
+  --dur-med: 0.32s;
+  --dur-slow: 0.55s;
+  --glow-green: 0 0 20px rgba(57, 255, 20, 0.35);
+  --glow-green-lg: 0 0 36px rgba(57, 255, 20, 0.45), 0 0 64px rgba(57, 255, 20, 0.15);
+  --glow-cyan: 0 0 24px rgba(0, 240, 255, 0.35);
+  --glow-purple: 0 0 24px rgba(191, 90, 242, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html.reduce-motion {
+  scroll-behavior: auto;
+}
+
+/* ── Page transitions ── */
+.page-transition {
+  min-height: 0;
+  flex: 1;
+  display: contents;
+}
+
+.page-transition__inner {
+  animation: page-enter var(--dur-slow) var(--ease-smooth) both;
+  min-height: 100dvh;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* ── Stagger reveal ── */
+.animate-in {
+  animation: fade-up var(--dur-slow) var(--ease-smooth) both;
+}
+
+.animate-in--d1 { animation-delay: 0.08s; }
+.animate-in--d2 { animation-delay: 0.16s; }
+.animate-in--d3 { animation-delay: 0.24s; }
+.animate-in--d4 { animation-delay: 0.32s; }
+.animate-in--d5 { animation-delay: 0.4s; }
+
+.stagger-children > * {
+  animation: fade-up var(--dur-med) var(--ease-smooth) both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.4s; }
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Global interactive smooth ── */
+button,
+a,
+[role="button"],
+summary {
+  transition:
+    color var(--dur-med) var(--ease-smooth),
+    background var(--dur-med) var(--ease-smooth),
+    border-color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-smooth),
+    opacity var(--dur-med) var(--ease-smooth),
+    filter var(--dur-med) var(--ease-smooth);
+}
+
+/* ── Logo ── */
+.logo {
+  transition:
+    filter var(--dur-med) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-smooth);
+}
+.logo:hover {
+  filter: drop-shadow(0 0 12px rgba(57, 255, 20, 0.5));
+  transform: scale(1.03);
+}
+
+/* ── Nav tabs ── */
+.nav-tab {
+  position: relative;
+  transition:
+    color var(--dur-med) var(--ease-smooth),
+    background var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-smooth);
+}
+.nav-tab:hover {
+  color: var(--neon-green);
+  box-shadow: 0 0 16px rgba(57, 255, 20, 0.12);
+  transform: translateY(-1px);
+}
+.nav-tab--active {
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+}
+
+/* ── Buttons ── */
+.btn {
+  transition:
+    transform var(--dur-fast) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth),
+    border-color var(--dur-med) var(--ease-smooth),
+    color var(--dur-med) var(--ease-smooth),
+    background var(--dur-med) var(--ease-smooth),
+    filter var(--dur-med) var(--ease-smooth);
+}
+.btn-primary:hover {
+  box-shadow: var(--glow-green-lg);
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+.btn-outline:hover {
+  box-shadow: var(--glow-green);
+  transform: translateY(-2px);
+  background: rgba(57, 255, 20, 0.06);
+}
+
+.copy-btn {
+  transition:
+    background var(--dur-med) var(--ease-smooth),
+    color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-smooth);
+}
+.copy-btn:hover {
+  box-shadow: var(--glow-green);
+  transform: translateY(-1px);
+}
+.copy-btn.copied {
+  box-shadow: var(--glow-green-lg);
+  animation: pulse-glow 0.6s var(--ease-smooth);
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0 rgba(57, 255, 20, 0); }
+  50% { box-shadow: var(--glow-green-lg); }
+  100% { box-shadow: var(--glow-green); }
+}
+
+/* ── Social buttons ── */
+.social-btn:hover {
+  box-shadow:
+    0 4px 0 rgba(15, 35, 15, 0.8),
+    var(--glow-green),
+    inset 0 -2px 10px rgba(57, 255, 20, 0.12);
+  border-color: rgba(57, 255, 20, 0.35);
+}
+
+/* ── Links ── */
+.page-back:hover,
+.game-back:hover {
+  color: var(--neon-green);
+  text-shadow: 0 0 16px rgba(57, 255, 20, 0.4);
+  transform: translateX(-3px);
+}
+
+.page-back,
+.game-back {
+  display: inline-block;
+}
+
+/* ── Cards & panels ── */
+.ca-box,
+.about-card,
+.allocation-item,
+.faq-item,
+.feature-chip,
+.stat-card {
+  transition:
+    border-color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth),
+    transform var(--dur-med) var(--ease-smooth),
+    background var(--dur-med) var(--ease-smooth);
+}
+
+.ca-box:hover {
+  border-color: rgba(0, 240, 255, 0.4);
+  box-shadow: var(--glow-cyan);
+}
+
+.about-card:hover {
+  border-color: var(--neon-purple);
+  box-shadow: var(--glow-purple);
+  transform: translateY(-3px);
+}
+
+.allocation-item:hover {
+  border-color: rgba(57, 255, 20, 0.45);
+  box-shadow: var(--glow-green);
+  transform: translateY(-2px);
+}
+
+.faq-item:hover {
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.12);
+}
+.faq-item[open] {
+  box-shadow: var(--glow-green);
+}
+
+.faq-answer {
+  animation: faq-open var(--dur-med) var(--ease-smooth);
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Hero logo float ── */
+.hero-logo {
+  transition:
+    transform var(--dur-med) var(--ease-smooth),
+    filter var(--dur-med) var(--ease-smooth);
+}
+.hero-logo:hover {
+  transform: scale(1.02);
+  filter: drop-shadow(0 0 24px rgba(57, 255, 20, 0.35));
+}
+
+/* ── Page content header ── */
+.page-container > .section-label,
+.page-container > .page-title,
+.page-container > .page-lead {
+  animation: fade-up var(--dur-slow) var(--ease-smooth) both;
+}
+.page-container > .page-back { animation: fade-up var(--dur-med) var(--ease-smooth) both; }
+.page-container > .section-label { animation-delay: 0.06s; }
+.page-container > .page-title { animation-delay: 0.12s; }
+.page-container > .page-lead { animation-delay: 0.18s; }
+
+/* ── Header bar ── */
+.landing-header {
+  transition: box-shadow var(--dur-med) var(--ease-smooth);
+}
+
+/* ── Footer ── */
+.landing-footer .disclaimer {
+  transition: color var(--dur-med) var(--ease-smooth), opacity var(--dur-med) var(--ease-smooth);
+}
+.landing-footer:hover .disclaimer {
+  opacity: 1;
+  color: var(--text-muted);
+}
+
+/* ── Game UI ── */
+.game-farm {
+  transition:
+    transform var(--dur-fast) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth),
+    border-color var(--dur-med) var(--ease-smooth);
+}
+.game-farm:hover {
+  box-shadow: 0 0 32px rgba(57, 255, 20, 0.12), inset 0 0 40px rgba(57, 255, 20, 0.03);
+}
+.game-farm--tap {
+  box-shadow: var(--glow-green);
+}
+
+.game-action {
+  transition:
+    border-color var(--dur-med) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth),
+    background var(--dur-med) var(--ease-smooth);
+}
+.game-action:hover:not(:disabled) {
+  box-shadow: var(--glow-green);
+  transform: translateY(-2px);
+}
+.game-action--upgrade:hover:not(:disabled) {
+  box-shadow: var(--glow-purple);
+  border-color: var(--neon-purple);
+}
+
+.game-stat {
+  transition:
+    border-color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth),
+    transform var(--dur-med) var(--ease-smooth);
+}
+.game-stat:hover {
+  transform: translateY(-1px);
+}
+.game-stat--primary:hover {
+  box-shadow: var(--glow-green);
+}
+
+.skill-card {
+  transition:
+    border-color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth),
+    transform var(--dur-med) var(--ease-smooth);
+}
+.skill-card:hover {
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.1);
+  transform: translateY(-1px);
+}
+.skill-card--max:hover {
+  box-shadow: var(--glow-purple);
+}
+
+.skill-card__btn {
+  transition:
+    background var(--dur-med) var(--ease-smooth),
+    border-color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-smooth);
+}
+.skill-card__btn:hover:not(:disabled) {
+  box-shadow: var(--glow-green);
+  transform: translateY(-1px);
+}
+.skill-card--max .skill-card__btn:hover:not(:disabled) {
+  box-shadow: var(--glow-purple);
+}
+
+.game-panel--skills {
+  transition: box-shadow var(--dur-med) var(--ease-smooth);
+}
+.game-panel--skills:hover {
+  box-shadow: 0 0 28px rgba(57, 255, 20, 0.08);
+}
+
+.game-offline {
+  animation: fade-up var(--dur-med) var(--ease-smooth);
+}
+
+.game-offline__dismiss:hover {
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+}
+
+/* ── Music player ── */
+.music-player--floating {
+  transition:
+    box-shadow var(--dur-med) var(--ease-smooth),
+    border-color var(--dur-med) var(--ease-smooth),
+    transform var(--dur-med) var(--ease-smooth);
+}
+.music-player--floating:hover {
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.6), var(--glow-green);
+  transform: translateY(-2px);
+}
+
+.music-player__btn {
+  transition:
+    border-color var(--dur-med) var(--ease-smooth),
+    background var(--dur-med) var(--ease-smooth),
+    color var(--dur-med) var(--ease-smooth),
+    box-shadow var(--dur-med) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-smooth);
+}
+.music-player__btn:hover {
+  box-shadow: var(--glow-green);
+  transform: scale(1.06);
+}
+.music-player__btn:active {
+  transform: scale(0.96);
+}
